@@ -1,3 +1,7 @@
+# Find the missing integer for an incomplete set of natural numbers
+# Input: An array A of random integers within the range [-1,000,000,000..1,000,000,000]
+# Output: Integer to produce a completed set of natural numbers
+
 import random
 
 def missing_integer(A):

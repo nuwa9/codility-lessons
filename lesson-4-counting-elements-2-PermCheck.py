@@ -1,3 +1,7 @@
+# Return 1 iff A is a complete set of natural numbers
+# Input: An array A of random integers within the range [1..1,000,000,000]
+# Output: 1 iff A is a complete set of natural numbers, 0 otherwise
+
 def perm_check(A):
     if sum(A) != (len(A) * len(A) + len(A)) / 2:
         return 0
