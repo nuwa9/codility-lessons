@@ -1,0 +1,242 @@
+# ---------- DICTIONARIES ----------
+
+# Empty dictionary
+my_dict = {}  
+user = dict()  
+
+# Literal with data
+user = {"name": "Alice", "age": 25, "role": "Dev"}  
+
+# Using keyword arguments (keys must be strings)
+user = dict(name="Alice", age=25, role="Dev")  
+
+# From an iterable of tuples
+user = dict([("name", "Alice"), ("age", 25)])  
+
+# Zipping two lists together
+keys = ["name", "age", "role"]
+values = ["Alice", 25, "Dev"]
+user = dict(zip(keys, values))  
+
+user = {"name": "Alice", "age": 25}
+
+# Direct Access (Raises KeyError if key doesn't exist)
+print(user["name"])  # 'Alice'
+
+# Safe Access (Returns None or default value if missing)
+print(user.get("role"))          # None
+print(user.get("role", "Guest")) # 'Guest'
+
+# Adding or Updating a value
+user["age"] = 26       # Updates existing key
+user["city"] = "NYC"   # Adds a new key-value pair
+
+# Merging dictionaries (Python 3.9+)
+dict1 = {"a": 1, "b": 2}
+dict2 = {"b": 99, "c": 4}
+merged = dict1 | dict2  # {'a': 1, 'b': 99, 'c': 4}
+
+# Merging in-place
+dict1.update(dict2)     # dict1 is now updated
+
+user = {"name": "Alice", "age": 25, "role": "Dev", "city": "NYC"}
+
+# Remove and return value by key
+age = user.pop("age")  # age = 25
+
+# Remove and return the last inserted item as a (key, value) tuple
+last_item = user.popitem()  # ('city', 'NYC')
+
+# Delete item by key (Raises KeyError if missing)
+del user["role"]
+
+# Delete all items
+user.clear()  # user becomes {}
+
+user = {"name": "Alice", "age": 25}
+
+# Check if KEY exists (Very efficient)
+if "name" in user:
+    print("Key exists!")
+
+# Check if VALUE exists
+if 25 in user.values():
+    print("Value exists!")
+
+# Get length (number of pairs)
+num_items = len(user)  # 2
+
+user = {"name": "Alice", "role": "Dev"}
+
+# Iterate over keys (Default behavior)
+for key in user:
+    print(key)
+
+# Iterate over values
+for val in user.values():
+    print(val)
+
+# Iterate over key-value pairs simultaneously
+for key, val in user.items():
+    print(f"{key}: {val}")
+
+# Create a dictionary of squares
+squares = {x: x**2 for x in range(5)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# Filtering with conditions
+even_squares = {x: x**2 for x in range(5) if x % 2 == 0}
+# {0: 0, 2: 4, 4: 16}
+
+scores = {"Alice": 88, "Bob": 95, "Charlie": 78}
+
+# Sort by Keys
+sorted_by_key = dict(sorted(scores.items()))
+# {'Alice': 88, 'Bob': 95, 'Charlie': 78}
+
+# Sort by Values (Ascending)
+sorted_by_val = dict(sorted(scores.items(), key=lambda item: item[1]))
+# {'Charlie': 78, 'Alice': 88, 'Bob': 95}
+
+# Sort by Values (Descending)
+descending = dict(sorted(scores.items(), key=lambda item: item[1], reverse=True))
+# {'Bob': 95, 'Alice': 88, 'Charlie': 78}
+
+# ---------- LISTS ----------
+
+# Empty list
+my_list = []
+user = list()
+
+# Literal with data
+user = ["Alice", 25, "Dev"]
+
+# From any iterable
+user = list(("Alice", 25, "Dev"))   # from a tuple
+letters = list("abc")               # ['a', 'b', 'c']
+nums = list(range(5))               # [0, 1, 2, 3, 4]
+
+# Repeating a value
+zeros = [0] * 5                     # [0, 0, 0, 0, 0]
+
+# Combining two lists pairwise
+names = ["Alice", "Bob"]
+ages = [25, 30]
+pairs = list(zip(names, ages))      # [('Alice', 25), ('Bob', 30)]
+
+user = ["Alice", 25, "Dev"]
+
+# Direct Access (Raises IndexError if index is out of range)
+print(user[0])     # 'Alice'
+print(user[-1])    # 'Dev' (negative = from the end)
+
+# Safe Access (no built-in .get(), so guard the index)
+idx = 5
+value = user[idx] if idx < len(user) else "Guest"   # 'Guest'
+
+# Slicing: [start:stop:step], stop is exclusive, never raises
+print(user[0:2])   # ['Alice', 25]
+print(user[::-1])  # ['Dev', 25, 'Alice'] (reversed copy)
+
+user = ["Alice", 25]
+
+# Updating a value
+user[1] = 26             # Updates existing index
+
+# Adding a value
+user.append("NYC")       # Add to end -> ['Alice', 26, 'NYC']
+user.insert(1, "Dev")    # Insert at index -> ['Alice', 'Dev', 26, 'NYC']
+
+# Merging lists
+list1 = [1, 2]
+list2 = [3, 4]
+merged = list1 + list2   # [1, 2, 3, 4] (new list)
+
+# Merging in-place
+list1.extend(list2)      # list1 is now [1, 2, 3, 4]
+list1 += list2           # same idea, also in-place
+
+# Unpacking merge (Python 3.5+)
+merged = [*list1, *list2]
+
+user = ["Alice", 25, "Dev", "NYC"]
+
+# Remove and return item by index (defaults to last)
+city = user.pop()        # 'NYC'
+age = user.pop(1)        # 25
+
+# Remove first match by value (Raises ValueError if missing)
+user.remove("Dev")
+
+# Delete item or slice by index (Raises IndexError if out of range)
+del user[0]
+del user[0:2]
+
+# Delete all items
+user.clear()             # user becomes []
+
+user = ["Alice", 25]
+
+# Check if VALUE exists (O(n), scans the list)
+if "Alice" in user:
+    print("Value exists!")
+
+# Find the index of a value (Raises ValueError if missing)
+pos = user.index(25)     # 1
+
+# Count occurrences
+n = [1, 2, 2, 3].count(2)   # 2
+
+# Get length (number of items)
+num_items = len(user)    # 2
+
+user = ["Alice", "Dev"]
+
+# Iterate over values (Default behavior)
+for val in user:
+    print(val)
+
+# Iterate over indexes
+for i in range(len(user)):
+    print(i)
+
+# Iterate over index-value pairs simultaneously
+for i, val in enumerate(user):
+    print(f"{i}: {val}")
+
+# Iterate over two lists in parallel
+for a, b in zip([1, 2], ["x", "y"]):
+    print(a, b)
+
+# Create a list of squares
+squares = [x**2 for x in range(5)]
+# [0, 1, 4, 9, 16]
+
+# Filtering with conditions
+even_squares = [x**2 for x in range(5) if x % 2 == 0]
+# [0, 4, 16]
+
+scores = [88, 95, 78]
+
+# Sort (returns a new list)
+ascending = sorted(scores)
+# [78, 88, 95]
+
+# Sort in-place
+scores.sort()            # scores is now [78, 88, 95]
+
+# Sort (Descending)
+descending = sorted(scores, reverse=True)
+# [95, 88, 78]
+
+# Sort by a custom key (e.g. list of tuples, by 2nd element)
+people = [("Alice", 88), ("Bob", 95), ("Charlie", 78)]
+by_score = sorted(people, key=lambda item: item[1])
+# [('Charlie', 78), ('Alice', 88), ('Bob', 95)]
+
+# Sort by a custom key (Descending)
+top_first = sorted(people, key=lambda item: item[1], reverse=True)
+# [('Bob', 95), ('Alice', 88), ('Charlie', 78)]
+
+# Reverse order (not a sort)
+scores.reverse()         # in-place
