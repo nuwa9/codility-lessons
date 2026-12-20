@@ -6,7 +6,7 @@
 # 2^3 => 1000; 2^4 => 10000; 2^N => 1...(N zeroes)
 # 2^4 => 10000 (4 zeroes); (2^4)/2 = 2^3 => 1000 (3 zeroes)
 # Conclusion 1: 2^N => 1...(N zeroes); (2^N)/(2^X) => 1...(N - X zeroes)
-# Conclusion 2: Given M = 2^N + C; M => 1...01; M/(2^X) == 0, then X counts a binary gap
+# Conclusion 2: Given M = 2^N + C; M => 1...01; that M % (2^X), X measures a binary gap
 
 import math
 
